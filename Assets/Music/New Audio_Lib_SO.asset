@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09852d1bddcc4844a913ce02796b848d, type: 3}
+  m_Name: New Audio_Lib_SO
+  m_EditorClassIdentifier: 
+  myLibrary:
+    allSound:
+    - _name: select
+      a_clip: {fileID: 8300000, guid: 3080272512816d64e95e804d62632db9, type: 3}
+      a_file: {fileID: 11400000, guid: 4eb5a10ec4a1c5d4e9cabf678f503281, type: 2}
+    - _name: match
+      a_clip: {fileID: 8300000, guid: 17e79cb99dc9d7e4baefb1bea1f71d7f, type: 3}
+      a_file: {fileID: 11400000, guid: e5278154e1bffc64da676e0215afc132, type: 2}
+    - _name: win sound
+      a_clip: {fileID: 8300000, guid: 43bd1b984e521024590b4b012936a51a, type: 3}
+      a_file: {fileID: 11400000, guid: eb31130f96377c549853d4d8908ee97d, type: 2}

@@ -4,7 +4,8 @@ using UnityEngine;
 
 public class AudioFxManager : MonoBehaviour
 {
-    public audiofxlibrary soundLibrary;
+    public Audio_Lib_SO Library_SO;
+    Audio_Lib_SO.audiofxlibrary soundLibrary;
     public static AudioFxManager instance;
     public AudioSource _mysource;
 
@@ -16,6 +17,10 @@ public class AudioFxManager : MonoBehaviour
             else{
         Destroy(gameObject);
 
+        }
+
+        if(Library_SO){
+            soundLibrary = Library_SO.myLibrary;
         }
     }
 
@@ -49,37 +54,4 @@ public class AudioFxManager : MonoBehaviour
     }
 
 }
-[System.Serializable]
-public class audiofxlibrary{
-
-    public soundfile[] allSound;
-
-
-    public AudioClip GetClipFromNmae(string _data){
-        foreach (var item in allSound)
-        {
-            if(item._name==_data)
-                return item.a_clip;
-        }
-        return null;
-    }
-    public AudioClip GetClipFromNmae(AudioFIle_SO _data){
-        foreach (var item in allSound)
-        {
-            if(item.a_file==_data)
-                return item.a_clip;
-        }
-        return null;
-    }
-
-
-
-    [System.Serializable]
-    public struct soundfile{
-        public string _name;
-        public AudioClip a_clip;
-        public AudioFIle_SO a_file;
-    }
-}
-
 

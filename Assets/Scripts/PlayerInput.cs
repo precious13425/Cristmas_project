@@ -4,9 +4,13 @@ using UnityEngine;
 
 public class PlayerInput : MonoBehaviour
 {
+
+    public bool CanSelect;
     public static System.Action<Vector3> OnSelect,OnDeselect;
     private void Update() {
-       // Debug.Log(Helper.Get2DMousepos());
+        if(!CanSelect)
+            return;
+        // Debug.Log(Helper.Get2DMousepos());
 
         //place holder for touch input
         if(Input.GetKeyDown(KeyCode.Mouse0)){
@@ -24,4 +28,7 @@ public class PlayerInput : MonoBehaviour
             //runloop
         }
     }
+
+
+    public void SetInputState(bool newbool) => CanSelect = newbool;
 }

@@ -6,7 +6,7 @@ using Random = UnityEngine.Random;
 
 
 
-
+//base grid creator and handler
 public class Match3tester : MonoBehaviour
 {
     public float cellsize = 10;

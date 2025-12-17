@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
+
+//extended function of match 3 tester
 public class MAtchLogic : MonoBehaviour
 {
 
@@ -11,6 +13,7 @@ public class MAtchLogic : MonoBehaviour
     Vector2Int apos, bpos;
     public int points = 0;
     public UnityEvent onmatchDone;
+    public Effect_Handler effect_Handler;
 
     void Start()
     {
@@ -41,6 +44,11 @@ public class MAtchLogic : MonoBehaviour
             }
         }
 
+
+        //play select sound
+        AudioFxManager.instance.PlaySound_2d(effect_Handler.selectSound);
+
+
         if (crystalA != null && crystalB != null)
         {
 
@@ -51,6 +59,8 @@ public class MAtchLogic : MonoBehaviour
         }
         //play fx select
     }
+
+
     IEnumerator CheckLoop()
     {
         yield return SwapGem(crystalA, crystalB);
@@ -61,11 +71,12 @@ public class MAtchLogic : MonoBehaviour
         //add points
         yield return Addpoints(Same_crystal);
 
-        //CHECK WIN CONDITIONS
-        onmatchDone?.Invoke();
 
         //make gems fall into empty slots
         yield return FalltoSlot();
+        
+        //CHECK WIN CONDITIONS
+        onmatchDone?.Invoke();
 
         //fill slot
          yield return FillSlot();
@@ -162,7 +173,13 @@ public class MAtchLogic : MonoBehaviour
             crystal.SetValue(Basegrid.emptygrid);
 
             //play fx and sound
+            var gm = effect_Handler.getexplosion();
+           if(gm!=null)
+            gm.position = crystal.transform.position;
         }
+         //play explosion  sound
+        AudioFxManager.instance.PlaySound_2d(effect_Handler.explodeSound);
+
         yield return null;
     }
 
@@ -200,8 +217,10 @@ public class MAtchLogic : MonoBehaviour
                         if (nextYgrid.GetValue() != Basegrid.emptygrid)
                         {
 
-                            nextYgrid.transform.DOLocalMove(gridsystem.getworldPositionCenter(x, y), 0.5f).SetEase(Ease.Linear);
-                            currentYgrid.transform.DOLocalMove(gridsystem.getworldPositionCenter(x, i), 0.5f).SetEase(Ease.Linear);
+                            //currentYgrid.transform.DOLocalMove(gridsystem.getworldPositionCenter(x, i), 0.5f).SetEase(Ease.Linear);
+                            currentYgrid.transform.position = gridsystem.getworldPositionCenter(x, i);
+                            nextYgrid.transform.DOLocalMove(gridsystem.getworldPositionCenter(x, y), 0.2f).SetEase(Ease.Linear);
+
 
                             //set the grid values at the grid array and breaks out of this iteration
                             Basegrid.SetValue(x, y, nextYgrid);
@@ -217,6 +236,7 @@ public class MAtchLogic : MonoBehaviour
         }
         yield return null;
     }
+
 
    public void Deselect(Vector3 pos)
     {
